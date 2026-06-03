@@ -65,5 +65,6 @@ Route::put('/profile',                [ProfileController::class, 'update'])->nam
 Route::put('/profile/password',       [ProfileController::class, 'updatePassword'])->name('profile.password');
 Route::post('/profile/avatar',        [ProfileController::class, 'updateAvatar'])->name('profile.avatar');
 Route::delete('/profile/avatar',      [ProfileController::class, 'resetAvatar'])->name('profile.avatar.reset');
+Route::get('/avatars/{filename}',     [ProfileController::class, 'serveAvatar'])->name('avatar.serve')->where('filename', '.+');
  
 });

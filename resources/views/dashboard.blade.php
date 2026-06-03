@@ -392,7 +392,7 @@
                                         <div class="cell-user">
                                             @if($u->avatar)
                                                 <div class="avatar">
-                                                    <img src="{{ Storage::url($u->avatar) }}" alt="{{ $u->name }}">
+                                                    <img src="{{ route('avatar.serve', ['filename' => basename($u->avatar)]) }}" alt="{{ $u->name }}">
                                                 </div>
                                             @else
                                                 <div class="avatar-initials" style="background:{{ $avatarBg }};color:{{ $avatarColor }}">{{ $initials }}</div>
