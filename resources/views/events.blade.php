@@ -1402,7 +1402,7 @@
         <p class="modal-desc">You'll be returned to the login page. Any unsaved changes will be lost.</p>
         <div class="modal-actions">
             <button class="modal-cancel" onclick="closeLogoutModal()">Stay logged in</button>
-            <form method="POST" action="/logout" style="flex:1;">
+            <form method="POST" action="{{ route('logout') }}" style="flex:1;">
                 @csrf
                 <button type="submit" class="modal-confirm">
                     <i class="bi bi-box-arrow-right"></i> Yes, log out
