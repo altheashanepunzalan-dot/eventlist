@@ -420,7 +420,7 @@
                                  onclick="document.getElementById('avatarInput').click()"
                                  title="Click to change photo">
 
-                                <img src="{{ $user->avatar ? Storage::url($user->avatar) : asset('images/blank.jpg') }}"
+                                <img src="{{ $user->avatar ? route('avatar.serve', ['filename' => basename($user->avatar)]) : asset('images/blank.jpg') }}"
                                      alt="Profile photo"
                                      class="avatar-photo"
                                      id="avatarImg">

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules\Password;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ProfileController extends Controller
 {
@@ -91,5 +92,27 @@ class ProfileController extends Controller
         $user->update(['avatar' => null]);
 
         return back()->with('toast_success', 'Profile photo reset to default.');
+    }
+
+    public function serveAvatar(string $filename): StreamedResponse|\Illuminate\Http\Response
+    {
+        $path = 'avatars/' . $filename;
+
+        if (! Storage::disk('public')->exists($path)) {
+            abort(404);
+        }
+
+        $mime = Storage::disk('public')->mimeType($path);
+
+        return response()->stream(function () use ($path) {
+            $stream = Storage::disk('public')->readStream($path);
+            fpassthru($stream);
+            if (is_resource($stream)) {
+                fclose($stream);
+            }
+        }, 200, [
+            'Content-Type'  => $mime,
+            'Cache-Control' => 'public, max-age=31536000',
+        ]);
     }
 }
